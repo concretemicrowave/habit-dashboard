@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* ==========================================
+   CSS VARIABLES — LIGHT THEME
+   ========================================== */
+:root {
+  --bg: #E6EAF0;
+  --bg-dots: rgba(0,0,0,0.03);
+  --card: #FFFFFF;
+  --card-hover: #FAFBFD;
+  --text-primary: #1A1F36;
+  --text-secondary: #5E6687;
+  --text-muted: #9CA3B8;
+  --accent: #0D9488;
+  --accent-light: #CCFBF1;
+  --accent-glow: rgba(13, 148, 136, 0.12);
+  --accent-dark: #0F766E;
+  --warning: #F59E0B;
+  --warning-light: #FEF3C7;
+  --danger: #EF4444;
+  --danger-light: #FEE2E2;
+  --celebration: #8B5CF6;
+  --celebration-light: #EDE9FE;
+  --green: #10B981;
+  --yellow: #F59E0B;
+  --bar-default: #C8CEE0;
+  --border: #E2E5ED;
+  --border-strong: #CBD0DC;
+  --shadow: 0 1px 2px rgba(0,0,0,0.03), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-hover: 0 2px 4px rgba(0,0,0,0.04), 0 8px 28px rgba(0,0,0,0.07);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.04);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================
+   CSS VARIABLES — DARK THEME
+   ========================================== */
+[data-theme="dark"] {
+  --bg: #0C0F1A;
+  --bg-dots: rgba(255,255,255,0.02);
+  --card: #161B2E;
+  --card-hover: #1C2238;
+  --text-primary: #E8ECF1;
+  --text-secondary: #8B92A8;
+  --text-muted: #505872;
+  --accent: #14B8A6;
+  --accent-light: #0F3D38;
+  --accent-glow: rgba(20, 184, 166, 0.15);
+  --accent-dark: #0D9488;
+  --bar-default: #2A3050;
+  --border: #1E2540;
+  --border-strong: #2A3050;
+  --warning-light: #422006;
+  --danger-light: #450A0A;
+  --celebration-light: #2E1065;
+  --shadow: 0 1px 2px rgba(0,0,0,0.2), 0 4px 16px rgba(0,0,0,0.15);
+  --shadow-hover: 0 2px 4px rgba(0,0,0,0.25), 0 8px 28px rgba(0,0,0,0.2);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* ==========================================
+   TAILWIND THEME EXTENSION
+   ========================================== */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-dots: var(--bg-dots);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-dark: var(--accent-dark);
+  --color-warning: var(--warning);
+  --color-warning-light: var(--warning-light);
+  --color-danger: var(--danger);
+  --color-danger-light: var(--danger-light);
+  --color-celebration: var(--celebration);
+  --color-celebration-light: var(--celebration-light);
+  --color-green: var(--green);
+  --color-yellow: var(--yellow);
+  --color-bar-default: var(--bar-default);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --font-sans: 'Urbanist', -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* ==========================================
+   RESET & BASE
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  background-image: radial-gradient(circle, var(--bg-dots) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   KEYFRAMES
+   ========================================== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes growBar {
+  from { transform: scaleY(0); transform-origin: bottom; }
+  to { transform: scaleY(1); transform-origin: bottom; }
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes celebratePulse {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes checkPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================
+   UTILITY — animations
+   ========================================== */
+.animate-fade-up {
+  animation: fadeUp 0.5s ease-out both;
+}
+
+.animate-grow-bar {
+  animation: growBar 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-check-pop {
+  animation: checkPop 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-celebrate-pulse {
+  animation: celebratePulse 0.6s ease-out;
+}
+
+/* Progress bar shimmer */
+.progress-bar-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: shimmer 2s infinite;
+}
+
+/* ==========================================
+   CONFETTI
+   ========================================== */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+  z-index: 2001;
+}
+
+/* ==========================================
+   NAV — dark mode backdrop
+   ========================================== */
+[data-theme="dark"] .top-nav-glass {
+  background: rgba(22, 27, 46, 0.85) !important;
+}
