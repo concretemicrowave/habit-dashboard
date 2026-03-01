@@ -48,5 +48,8 @@ habitgrid.db-shm
 # Python virtual environment
 .venv/
 
+# Cloudflare
+.wrangler/
+
 # Backup
 index.html.bak

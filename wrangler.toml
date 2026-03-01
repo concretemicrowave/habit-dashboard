@@ -1,0 +1,8 @@
+name = "habit-dashboard"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = "out"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "habit-dashboard-db"
+database_id = "" # Fill after running: wrangler d1 create habit-dashboard-db

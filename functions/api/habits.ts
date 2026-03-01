@@ -1,14 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
+import { json, errorResponse } from '../_shared/utils';
 
-export async function POST(request: NextRequest) {
+export const onRequestPost: PagesFunction<Env> = async (context) => {
   try {
-    const body = await request.json();
-    const db = getDb();
+    const body = await context.request.json() as Record<string, unknown>;
+    const db = context.env.DB;
 
-    db.prepare(
+    await db.prepare(
       'INSERT INTO habits (id, name, xp_value, is_active, active_days, created_at, section_id, sort_order, subtasks) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
-    ).run(
+    ).bind(
       body.id,
       body.name,
       body.xpValue,
@@ -18,11 +17,11 @@ export async function POST(request: NextRequest) {
       body.sectionId || 'sec_anytime',
       body.sortOrder || 0,
       JSON.stringify(body.subtasks || [])
-    );
+    ).run();
 
-    return NextResponse.json({ success: true });
+    return json({ success: true });
   } catch (error) {
     console.error('POST /api/habits error:', error);
-    return NextResponse.json({ error: 'Failed to create habit' }, { status: 500 });
+    return errorResponse('Failed to create habit');
   }
-}
+};
